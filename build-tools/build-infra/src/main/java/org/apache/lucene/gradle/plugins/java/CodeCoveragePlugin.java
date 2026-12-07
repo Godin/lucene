@@ -30,6 +30,7 @@ import org.gradle.api.tasks.TaskProvider;
 import org.gradle.api.tasks.testing.Test;
 import org.gradle.testing.jacoco.plugins.JacocoCoverageReport;
 import org.gradle.testing.jacoco.plugins.JacocoTaskExtension;
+import org.gradle.testing.jacoco.plugins.JacocoPluginExtension;
 import org.gradle.testing.jacoco.tasks.JacocoReport;
 
 /**
@@ -98,6 +99,9 @@ public class CodeCoveragePlugin extends LuceneGradlePlugin {
     if (withCoverage) {
       project.getPlugins().apply(JacocoLogPlugin.class);
 
+      JacocoPluginExtension ext = project.getExtensions().getByType(JacocoPluginExtension.class);
+      ext.setToolVersion("0.8.17-SNAPSHOT");
+
       var jacocoTestReport =
           configureJacocoReport(
               project.getTasks(), "jacocoTestReport", "Code coverage report at: ");
@@ -121,7 +125,7 @@ public class CodeCoveragePlugin extends LuceneGradlePlugin {
             project.getProviders().provider(() -> new File(task.getWorkingDir(), "jacoco.exec")));
 
         // Test reports run after the test task, if it's run at all.
-        task.finalizedBy(jacocoTestReport);
+        //task.finalizedBy(jacocoTestReport);
       });
     }
   }

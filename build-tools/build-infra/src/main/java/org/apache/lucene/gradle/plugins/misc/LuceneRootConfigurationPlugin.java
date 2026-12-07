@@ -125,6 +125,7 @@ public class LuceneRootConfigurationPlugin extends LuceneGradlePlugin {
               repo -> repo.setUrl("https://maven-central.storage-download.googleapis.com/maven2/"));
     }
     project.getRepositories().mavenCentral();
+    project.getRepositories().mavenLocal();
 
     // Common archive artifact naming.
     var baseExt = project.getExtensions().getByType(BasePluginExtension.class);
